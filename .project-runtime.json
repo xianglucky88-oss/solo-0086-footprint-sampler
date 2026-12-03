@@ -1,0 +1,52 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "pyramid",
+      "command": "npm run demo -- pyramid"
+    },
+    {
+      "workflow_id": "odd",
+      "command": "npm run demo -- odd"
+    },
+    {
+      "workflow_id": "address",
+      "command": "npm run demo -- address"
+    },
+    {
+      "workflow_id": "linear",
+      "command": "npm run demo -- linear"
+    },
+    {
+      "workflow_id": "background",
+      "command": "npm run demo -- background"
+    },
+    {
+      "workflow_id": "footprint",
+      "command": "npm run demo -- footprint"
+    },
+    {
+      "workflow_id": "lod",
+      "command": "npm run demo -- lod"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "npm run demo -- compare"
+    },
+    {
+      "workflow_id": "render",
+      "command": "npm run demo -- render"
+    },
+    {
+      "workflow_id": "bounds",
+      "command": "npm run demo -- bounds"
+    }
+  ]
+}

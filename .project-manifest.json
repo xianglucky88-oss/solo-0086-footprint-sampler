@@ -1,0 +1,322 @@
+{
+  "name": "solo-0086-footprint-sampler",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "pyramid",
+      "name": "级联纹理",
+      "entry": "ui/app.js",
+      "steps": [
+        "用内置织纹渲染三线性视图",
+        "96 像素纹理生成到 1 像素的级联"
+      ],
+      "success": "96 像素纹理生成到 1 像素的级联",
+      "failure": "顶级之后不再降采样",
+      "verification": "npm run demo -- pyramid",
+      "module_ids": [
+        "weave",
+        "texture",
+        "mip-downsample",
+        "pyramid"
+      ]
+    },
+    {
+      "id": "odd",
+      "name": "奇数边缩小",
+      "entry": "ui/app.js",
+      "steps": [
+        "导入边长为奇数的对照纹理并观察远景",
+        "降到单像素时保留各源区间的贡献"
+      ],
+      "success": "降到单像素时保留各源区间的贡献",
+      "failure": "末端纹素参与缩小",
+      "verification": "npm run demo -- odd",
+      "module_ids": [
+        "texture",
+        "mip-downsample",
+        "pyramid",
+        "texel"
+      ]
+    },
+    {
+      "id": "address",
+      "name": "纹理寻址",
+      "entry": "ui/app.js",
+      "steps": [
+        "分别选择重复与夹紧模式",
+        "负地址按模式回绕或压到边缘"
+      ],
+      "success": "负地址按模式回绕或压到边缘",
+      "failure": "夹紧不会从对边读取",
+      "verification": "npm run demo -- address",
+      "module_ids": [
+        "address",
+        "texel",
+        "bilinear",
+        "settings"
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "线性光混色",
+      "entry": "ui/app.js",
+      "steps": [
+        "查看黑白对照纹理并选择双线性",
+        "两边等权处得到线性空间的中值"
+      ],
+      "success": "两边等权处得到线性空间的中值",
+      "failure": "避免在 sRGB 编码值上直接平均",
+      "verification": "npm run demo -- linear",
+      "module_ids": [
+        "light-transfer",
+        "texture",
+        "bilinear",
+        "pixel-output"
+      ]
+    },
+    {
+      "id": "background",
+      "name": "天空像素",
+      "entry": "ui/app.js",
+      "steps": [
+        "把相机仰至能看到地平线再选图顶像素",
+        "无法命中平面的位置返回背景像素"
+      ],
+      "success": "无法命中平面的位置返回背景像素",
+      "failure": "天空不产生纹理足迹",
+      "verification": "npm run demo -- background",
+      "module_ids": [
+        "view",
+        "camera-ray",
+        "plane",
+        "shade"
+      ]
+    },
+    {
+      "id": "footprint",
+      "name": "像素足迹",
+      "entry": "ui/app.js",
+      "steps": [
+        "分别选择近处和远处的像素",
+        "远处投影的主方向足迹通常更宽"
+      ],
+      "success": "远处投影的主方向足迹通常更宽",
+      "failure": "无交点不显示足迹读数",
+      "verification": "npm run demo -- footprint",
+      "module_ids": [
+        "camera-ray",
+        "plane",
+        "footprint",
+        "pick"
+      ]
+    },
+    {
+      "id": "lod",
+      "name": "三线性混合",
+      "entry": "ui/app.js",
+      "steps": [
+        "切到三线性模式并选远处织纹",
+        "显示相邻 MIP 级及混合比例"
+      ],
+      "success": "显示相邻 MIP 级及混合比例",
+      "failure": "混合不超过级联末级",
+      "verification": "npm run demo -- lod",
+      "module_ids": [
+        "footprint",
+        "lod",
+        "trilinear",
+        "pixel-detail"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "过滤对照",
+      "entry": "ui/app.js",
+      "steps": [
+        "在近邻基准图和当前图选同一位置",
+        "相同视角下显示不同模式的颜色读数"
+      ],
+      "success": "相同视角下显示不同模式的颜色读数",
+      "failure": "切换过滤不移动镜头",
+      "verification": "npm run demo -- compare",
+      "module_ids": [
+        "view",
+        "shade",
+        "presentation",
+        "pixel-selector"
+      ]
+    },
+    {
+      "id": "render",
+      "name": "渲染图像",
+      "entry": "ui/app.js",
+      "steps": [
+        "应用视角后查看并导出当前图",
+        "输出覆盖 128×80 像素"
+      ],
+      "success": "输出覆盖 128×80 像素",
+      "failure": "天空像素仍写入有效输出",
+      "verification": "npm run demo -- render",
+      "module_ids": [
+        "render",
+        "pixel-output",
+        "presentation",
+        "png-download"
+      ]
+    },
+    {
+      "id": "bounds",
+      "name": "坐标和倾角限制",
+      "entry": "ui/app.js",
+      "steps": [
+        "输入越界像素或零倾角",
+        "边界检查拒绝非法输入"
+      ],
+      "success": "边界检查拒绝非法输入",
+      "failure": "非法坐标不读取图外数据",
+      "verification": "npm run demo -- bounds",
+      "module_ids": [
+        "view",
+        "settings",
+        "pick",
+        "pixel-selector"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "address",
+      "path": "domain/address.js"
+    },
+    {
+      "id": "bilinear",
+      "path": "domain/bilinear.js"
+    },
+    {
+      "id": "blend",
+      "path": "domain/blend.js"
+    },
+    {
+      "id": "camera-ray",
+      "path": "domain/camera-ray.js"
+    },
+    {
+      "id": "footprint",
+      "path": "domain/footprint.js"
+    },
+    {
+      "id": "light-transfer",
+      "path": "domain/light-transfer.js"
+    },
+    {
+      "id": "lod",
+      "path": "domain/lod.js"
+    },
+    {
+      "id": "mip-downsample",
+      "path": "domain/mip-downsample.js"
+    },
+    {
+      "id": "nearest",
+      "path": "domain/nearest.js"
+    },
+    {
+      "id": "pick",
+      "path": "domain/pick.js"
+    },
+    {
+      "id": "pixel-output",
+      "path": "domain/pixel-output.js"
+    },
+    {
+      "id": "plane",
+      "path": "domain/plane.js"
+    },
+    {
+      "id": "pyramid",
+      "path": "domain/pyramid.js"
+    },
+    {
+      "id": "render",
+      "path": "domain/render.js"
+    },
+    {
+      "id": "shade",
+      "path": "domain/shade.js"
+    },
+    {
+      "id": "texel",
+      "path": "domain/texel.js"
+    },
+    {
+      "id": "texture",
+      "path": "domain/texture.js"
+    },
+    {
+      "id": "trilinear",
+      "path": "domain/trilinear.js"
+    },
+    {
+      "id": "view",
+      "path": "domain/view.js"
+    },
+    {
+      "id": "weave",
+      "path": "domain/weave.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "dom",
+      "path": "ui/dom.js"
+    },
+    {
+      "id": "download",
+      "path": "ui/download.js"
+    },
+    {
+      "id": "notice",
+      "path": "ui/notice.js"
+    },
+    {
+      "id": "pixel-detail",
+      "path": "ui/pixel-detail.js"
+    },
+    {
+      "id": "pixel-selector",
+      "path": "ui/pixel-selector.js"
+    },
+    {
+      "id": "png-download",
+      "path": "ui/png-download.js"
+    },
+    {
+      "id": "presentation",
+      "path": "ui/presentation.js"
+    },
+    {
+      "id": "settings",
+      "path": "ui/settings.js"
+    },
+    {
+      "id": "texture-file",
+      "path": "ui/texture-file.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "级联纹理",
+      "奇数边缩小",
+      "纹理寻址",
+      "线性光混色",
+      "天空像素",
+      "像素足迹",
+      "三线性混合",
+      "过滤对照",
+      "渲染图像",
+      "坐标和倾角限制"
+    ]
+  }
+}
