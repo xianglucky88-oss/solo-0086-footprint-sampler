@@ -23,6 +23,8 @@
 | 三线性混合 | 切到三线性模式并选远处织纹 | 显示相邻 MIP 级及混合比例 | 混合不超过级联末级 | `npm run demo -- lod` |
 | 过滤对照 | 在近邻基准图和当前图选同一位置 | 相同视角下显示不同模式的颜色读数 | 切换过滤不移动镜头 | `npm run demo -- compare` |
 | 渲染图像 | 应用视角后查看并导出当前图 | 输出覆盖 128×80 像素 | 天空像素仍写入有效输出 | `npm run demo -- render` |
+| 逐轮累积取样 | 固定镜头看斜纹，逐次加样并点选像素复查单次真实样本 | 每轮给出选中像素的线性光平均，确定性偏移逐步覆盖像素内部 | 同场景同设置从头做到同一轮图像逐像素相同；镜头、过滤方式或同名同尺寸新材质都从新场景重新开始；导出对应当前已完成画面 | `npm run demo -- accumulate` |
+| 取样序列 | 核对各轮像素内偏移 | 第 1 轮为像素中心，其后为双基数 Halton 分层偏移 | 偏移始终落在像素内部且轮次编号唯一决定位置 | `npm run demo -- sequence` |
 | 坐标和倾角限制 | 输入越界像素或零倾角 | 边界检查拒绝非法输入 | 非法坐标不读取图外数据 | `npm run demo -- bounds` |
 
 ## 源码职责
@@ -39,9 +41,11 @@
 | 像素足迹 | `domain/camera-ray.js`、`domain/plane.js`、`domain/footprint.js`、`domain/pick.js` |
 | 三线性混合 | `domain/footprint.js`、`domain/lod.js`、`domain/trilinear.js`、`ui/pixel-detail.js` |
 | 过滤对照 | `domain/view.js`、`domain/shade.js`、`ui/presentation.js`、`ui/pixel-selector.js` |
+| 逐轮累积取样 | `domain/sample-sequence.js`、`domain/accumulator.js`、`ui/app.js`、`ui/accumulation-detail.js`、`ui/marker.js`、`ui/png-download.js` |
+| 取样序列 | `domain/sample-sequence.js` |
 | 渲染图像 | `domain/render.js`、`domain/pixel-output.js`、`ui/presentation.js`、`ui/png-download.js` |
 | 坐标和倾角限制 | `domain/view.js`、`ui/settings.js`、`domain/pick.js`、`ui/pixel-selector.js` |
 
 ## 验证范围
 
-本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界。专用测试套件留待后续开发。
+本地演示使用与浏览器入口相同的领域模块和内置素材，检查结果和边界；`accumulate` 与 `sequence` 两项覆盖逐轮累积的确定性、线性光平均、真实样本复查与场景重置。专用测试套件留待后续开发。

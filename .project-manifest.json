@@ -181,9 +181,53 @@
         "pick",
         "pixel-selector"
       ]
+    },
+    {
+      "id": "accumulate",
+      "name": "逐轮累积取样",
+      "entry": "ui/app.js",
+      "steps": [
+        "固定镜头看斜纹，逐次加样提高每像素取样量",
+        "每轮给出选中像素的线性光平均，并可复查某一次真实取样的位置与颜色",
+        "同场景同设置从头做到同一轮得到相同图像",
+        "调镜头、换过滤方式或使用同名称同尺寸的新材质都从新场景重新开始",
+        "导出对应当前已完成的画面，单次采样模式照常可用"
+      ],
+      "success": "逐轮确定性累积、线性光平均与真实样本复查均正确，场景变化后轮次重置",
+      "failure": "累积不确定、平均落在 sRGB 空间、场景变化未重置或导出与画面不一致",
+      "verification": "npm run demo -- accumulate",
+      "module_ids": [
+        "sample-sequence",
+        "accumulator",
+        "shade",
+        "light-transfer",
+        "app",
+        "accumulation-detail",
+        "marker",
+        "png-download"
+      ]
+    },
+    {
+      "id": "sequence",
+      "name": "子像素取样序列",
+      "entry": "domain/sample-sequence.js",
+      "steps": [
+        "第 1 轮固定取像素中心",
+        "其后按双基数 Halton 序列逐步覆盖像素内部不同位置"
+      ],
+      "success": "偏移唯一、落在 [0,1) 内且只由轮次决定",
+      "failure": "序列依赖随机数或轮次无法唯一确定位置",
+      "verification": "npm run demo -- sequence",
+      "module_ids": [
+        "sample-sequence"
+      ]
     }
   ],
   "modules": [
+    {
+      "id": "accumulator",
+      "path": "domain/accumulator.js"
+    },
     {
       "id": "address",
       "path": "domain/address.js"
@@ -241,6 +285,10 @@
       "path": "domain/render.js"
     },
     {
+      "id": "sample-sequence",
+      "path": "domain/sample-sequence.js"
+    },
+    {
       "id": "shade",
       "path": "domain/shade.js"
     },
@@ -265,6 +313,10 @@
       "path": "domain/weave.js"
     },
     {
+      "id": "accumulation-detail",
+      "path": "ui/accumulation-detail.js"
+    },
+    {
       "id": "app",
       "path": "ui/app.js"
     },
@@ -275,6 +327,10 @@
     {
       "id": "download",
       "path": "ui/download.js"
+    },
+    {
+      "id": "marker",
+      "path": "ui/marker.js"
     },
     {
       "id": "notice",
@@ -316,6 +372,8 @@
       "三线性混合",
       "过滤对照",
       "渲染图像",
+      "逐轮累积取样",
+      "子像素取样序列",
       "坐标和倾角限制"
     ]
   }

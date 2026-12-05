@@ -47,6 +47,14 @@
     {
       "workflow_id": "bounds",
       "command": "npm run demo -- bounds"
+    },
+    {
+      "workflow_id": "sequence",
+      "command": "npm run demo -- sequence"
+    },
+    {
+      "workflow_id": "accumulate",
+      "command": "npm run demo -- accumulate"
     }
   ]
 }

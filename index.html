@@ -1,6 +1,22 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>斜纹采样台</title><link rel="stylesheet" href="style.css"><main>
-<header><h1>斜纹采样台</h1><p>在同一镜头下比较两幅纹理渲染，点选像素检查透视足迹。</p></header>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>斜纹采样台</title><link rel="stylesheet" href="style.css"><main>
+<header><h1>斜纹采样台</h1><p>在同一镜头下比较两幅纹理渲染，逐轮累积子像素取样检查细线闪烁，点选像素查看真实取样与投影足迹。</p></header>
 <div class="controls"><label>纹理 <input type="file" id="import" accept="image/png,image/jpeg"></label><button id="demo">载入织纹</button><button id="save">导出当前 PNG</button></div>
-<section class="controls panel"><label>俯角 <input id="pitch" type="number" value="27" min="8" max="65"></label><label>纹理密度 <input id="scale" type="number" value="0.8" min="0.2" max="4" step="0.1"></label><label>寻址 <select id="address"><option value="repeat">平铺</option><option value="clamp">贴边</option></select></label><label>当前过滤 <select id="filter"><option value="mip">三线性</option><option value="linear">双线性</option><option value="nearest">最近邻</option></select></label><button id="apply">渲染</button></section><p id="notice" role="status"></p>
-<div class="compare"><section><h2>参考 · 最近邻</h2><canvas width="320" height="200" id="reference" aria-label="最近邻参考"></canvas><pre id="base-detail"></pre></section><section><h2>当前过滤</h2><canvas width="320" height="200" id="current" aria-label="当前效果"></canvas><pre id="active-detail"></pre></section></div>
+<section class="controls panel"><label>俯角 <input id="pitch" type="number" value="27" min="8" max="65"></label><label>纹理密度 <input id="scale" type="number" value="0.8" min="0.2" max="4" step="0.1"></label><label>寻址 <select id="address"><option value="repeat">平铺</option><option value="clamp">贴边</option></select></label><label>当前过滤 <select id="filter"><option value="mip">三线性</option><option value="linear">双线性</option><option value="nearest">最近邻</option></select></label><button id="apply">渲染</button></section>
+<section class="panel sampler-panel" aria-label="逐次取样">
+  <div class="controls sampler-row">
+    <label>当前画面取样 <select id="sample-mode"><option value="accumulate">逐次加样（线性光累积）</option><option value="single">单次采样（像素中心）</option></select></label>
+    <button id="add-round" class="primary">加样一轮（每像素 +1 次）</button>
+    <button id="reset-round">从头重新累积</button>
+    <span id="round-info" class="round-info" aria-live="polite">第 0 轮 · 每像素 0 次取样</span>
+  </div>
+  <div class="controls sampler-row sample-browser" id="sample-browser">
+    <label>检查真实取样 # <input type="number" id="sample-k" value="1" min="1" step="1"></label>
+    <span class="sample-total">/ <span id="sample-total">0</span> 轮</span>
+    <button id="sample-prev" type="button" aria-label="上一次取样">‹ 上一次</button>
+    <button id="sample-next" type="button" aria-label="下一次取样">下一次 ›</button>
+    <span class="hint">序列固定且无随机：同场景同设置从头做到同一轮，图像逐像素相同。调镜头、换过滤或换新材质都会自动从新场景重新开始。</span>
+  </div>
+</section>
+<p id="notice" role="status"></p>
+<div class="compare"><section><h2>参考 · 最近邻</h2><canvas width="320" height="200" id="reference" aria-label="最近邻参考"></canvas><pre id="base-detail"></pre></section><section><h2>当前过滤</h2><div class="canvas-wrap"><canvas width="320" height="200" id="current" aria-label="当前效果"></canvas><div id="mark" class="marker-layer" aria-hidden="true"><div id="pixel-box" class="pixel-box"></div><div id="sample-dot" class="sample-dot"></div></div></div><pre id="active-detail"></pre></section></div>
 <div class="controls pixel"><label>检查像素 X <input type="number" value="160" min="0" id="x"></label><label>Y <input type="number" value="100" min="0" id="y"></label></div></main><script type="module" src="ui/app.js"></script></html>

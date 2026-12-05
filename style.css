@@ -29,3 +29,24 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .pixel { border-top: 1px solid var(--line); padding-top: 1rem; }
 input[type=number] { width: 7ch; }
 @media (max-width: 650px) { .compare { grid-template-columns: 1fr; gap: .5rem; } }
+
+/* 逐次取样面板 */
+.sampler-panel { margin-bottom: .8rem; display: flex; flex-direction: column; gap: .7rem; }
+.sampler-row { margin-bottom: 0; }
+.sampler-row label { flex-wrap: wrap; }
+button.primary { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 14%, var(--base)); }
+.round-info { color: var(--accent); font-variant-numeric: tabular-nums; font-size: .92rem; }
+.sample-browser { gap: .55rem; }
+.sample-total { color: #aab6cc; font-variant-numeric: tabular-nums; }
+.hint { flex-basis: 100%; color: #93a0bb; font-size: .82rem; line-height: 1.45; }
+.sample-browser.is-disabled { opacity: .5; }
+.sample-browser.is-disabled input, .sample-browser.is-disabled button { pointer-events: none; }
+
+/* 当前画布与取样位置 DOM 标记覆盖层：边框放在包裹层上，
+   使覆盖层与画布位图区域严格重合；标记不拦截点击、不进入导出。 */
+.canvas-wrap { position: relative; border: 1px solid var(--line); line-height: 0; }
+.compare .canvas-wrap canvas#current { border: none; }
+.marker-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.marker-layer .pixel-box { position: absolute; box-sizing: border-box; border: 1px solid rgba(255, 212, 128, .95); }
+.marker-layer .sample-dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #ffd480; border: 1.5px solid rgba(13, 17, 26, .92); box-shadow: 0 0 0 1px rgba(255, 212, 128, .55); }
