@@ -28,4 +28,7 @@ th, td { padding: .4rem; border-bottom: 1px solid var(--line); }
 .compare pre { min-height: 5em; color: #d1d9ed; }
 .pixel { border-top: 1px solid var(--line); padding-top: 1rem; }
 input[type=number] { width: 7ch; }
+input[type=range] { width: 12ch; accent-color: var(--accent); }
+input[type=checkbox] { accent-color: var(--accent); }
+.panel label { padding: .2rem .35rem; }
 @media (max-width: 650px) { .compare { grid-template-columns: 1fr; gap: .5rem; } }

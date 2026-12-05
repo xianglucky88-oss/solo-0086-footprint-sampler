@@ -24,6 +24,14 @@
 | 过滤对照 | 在近邻基准图和当前图选同一位置 | 相同视角下显示不同模式的颜色读数 | 切换过滤不移动镜头 | `npm run demo -- compare` |
 | 渲染图像 | 应用视角后查看并导出当前图 | 输出覆盖 128×80 像素 | 天空像素仍写入有效输出 | `npm run demo -- render` |
 | 坐标和倾角限制 | 输入越界像素或零倾角 | 边界检查拒绝非法输入 | 非法坐标不读取图外数据 | `npm run demo -- bounds` |
+| 法线级联 | 载入法线铺纹并渲染远景 | 方向按线性斜率矩逐级缩小，末端纹素仍保留斜面方差 | 法线通道不做 sRGB 编解码 | `npm run demo -- normalPyramid` |
+| 近处斜面受光 | 侧光下观察近处相反斜面 | 向光斜面亮、背光斜面暗、平坦面居中 | 方向不按颜色亮度解释 | `npm run demo -- normalNear` |
+| 远处无偏向无亮线 | 扫描一整行远处棱纹像素 | 亮度标准差与峰值比都很小 | 等权左右斜面不偏向任一侧 | `npm run demo -- normalNoBias` |
+| 材料可分 | 灯从正面移到侧面 | 棱纹与平坦对照带受光始终不同 | 中景足迹小于平坦带方可干净分离 | `npm run demo -- normalMaterialGap` |
+| 二阶矩保留受光 | 对照 LEAN 与平均法线模型 | 掠射侧光下 LEAN 明显更亮 | 平均法线丢弃协方差即退化为平坦 | `npm run demo -- normalLeanBeatsMean` |
+| 两级间平滑 | 切换硬切 MIP 并改变俯角 | 硬切在级边界出现跳动，三线性平滑 | 混合不超过级联末级 | `npm run demo -- normalHardMip` |
+| 通道语义 | 切到误按 sRGB 亮度模型 | 结果与正确方向处理不同 | 方向数据禁止当普通颜色 | `npm run demo -- normalNotColor` |
+| 远处像素核对 | 点选远处棱纹像素 | 读到线性亮度、sRGB 亮暗、斜率矩与级别 | 原色 albedo 照常渲染 | `npm run demo -- normalPickReadout` |
 
 ## 源码职责
 
@@ -41,6 +49,14 @@
 | 过滤对照 | `domain/view.js`、`domain/shade.js`、`ui/presentation.js`、`ui/pixel-selector.js` |
 | 渲染图像 | `domain/render.js`、`domain/pixel-output.js`、`ui/presentation.js`、`ui/png-download.js` |
 | 坐标和倾角限制 | `domain/view.js`、`ui/settings.js`、`domain/pick.js`、`ui/pixel-selector.js` |
+| 法线级联 | `domain/normal-material.js`、`domain/normal-stats.js` |
+| 近处斜面受光 | `domain/normal-light.js`、`domain/shade.js` |
+| 远处无偏向无亮线 | `domain/normal-stats.js`、`domain/normal-sample.js`、`domain/normal-light.js` |
+| 材料可分 | `domain/normal-material.js`、`domain/normal-light.js`、`domain/pick.js` |
+| 二阶矩保留受光 | `domain/normal-light.js`、`domain/normal-sample.js` |
+| 两级间平滑 | `domain/shade.js`、`domain/lod.js`、`domain/normal-sample.js` |
+| 通道语义 | `domain/normal-material.js`、`domain/normal-light.js` |
+| 远处像素核对 | `domain/pick.js`、`ui/pixel-detail.js`、`domain/light-transfer.js` |
 
 ## 验证范围
 
