@@ -47,6 +47,22 @@
     {
       "workflow_id": "bounds",
       "command": "npm run demo -- bounds"
+    },
+    {
+      "workflow_id": "aniso",
+      "command": "npm run demo -- aniso"
+    },
+    {
+      "workflow_id": "anisomag",
+      "command": "npm run demo -- anisomag"
+    },
+    {
+      "workflow_id": "anisorot",
+      "command": "npm run demo -- anisorot"
+    },
+    {
+      "workflow_id": "anisostable",
+      "command": "npm run demo -- anisostable"
     }
   ]
 }

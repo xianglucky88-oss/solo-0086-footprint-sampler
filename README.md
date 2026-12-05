@@ -19,4 +19,4 @@ npm start
 
 ## 验证
 
-`npm run demo` 运行内置素材的十项业务演示并打印结果。`npm run demo -- pyramid` 只执行一项。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+`npm run demo` 运行内置素材的十四项业务演示并打印结果。`npm run demo -- pyramid` 只执行一项。新增的各向异性演示：`aniso`（斜向掠拍取样，核对颜色与工作量上限）、`anisomag`（放大区与双线性逐位一致）、`anisorot`（旋转后世界空间模糊方向随之转 90°）、`anisostable`（极端与退化足迹无 NaN）。专用测试套件留待后续开发。更多业务规则见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。

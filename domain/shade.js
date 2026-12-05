@@ -4,6 +4,7 @@ import { levelChoice } from './lod.js';
 import { nearest } from './nearest.js';
 import { bilinear } from './bilinear.js';
 import { trilinear } from './trilinear.js';
+import { anisotropic, planAniso } from './anisotropic.js';
 
 export function shade(camera, levels, x, y) {
   const point = project(camera, x, y);
@@ -11,9 +12,13 @@ export function shade(camera, levels, x, y) {
   const { u, v } = point;
   const footprint = measure(camera, x, y, point, levels[0]);
   const level = camera.filter === 'mip' ? levelChoice(footprint, levels.length - 1) : { lower: 0, upper: 0, fraction: 0 };
-  let color;
+  let color, plan = null;
   if (camera.filter === 'nearest') color = nearest(levels[0], u, v, camera.address);
   else if (camera.filter === 'linear') color = bilinear(levels[0], u, v, camera.address);
-  else color = trilinear(levels, u, v, camera.address, level);
-  return { point, footprint, level, color };
+  else if (camera.filter === 'mip') color = trilinear(levels, u, v, camera.address, level);
+  else {
+    plan = planAniso(footprint.dx, footprint.dy, levels.length);
+    color = anisotropic(levels, u, v, camera.address, plan);
+  }
+  return { point, footprint, level, plan, color };
 }

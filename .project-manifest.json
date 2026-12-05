@@ -181,12 +181,89 @@
         "pick",
         "pixel-selector"
       ]
+    },
+    {
+      "id": "aniso",
+      "name": "各向异性掠拍",
+      "entry": "ui/app.js",
+      "steps": [
+        "切到各向异性并点选远处斜纹像素",
+        "显示椭圆长短轴、MIP 级与取样点数，颜色与图像一致"
+      ],
+      "success": "斜向掠拍保留顺向线条且每像素取样不超过 16 点",
+      "failure": "横切条纹被整体磨平或取样工作量失控",
+      "verification": "npm run demo -- aniso",
+      "module_ids": [
+        "ellipse",
+        "anisotropic",
+        "footprint",
+        "shade",
+        "pixel-detail"
+      ]
+    },
+    {
+      "id": "anisomag",
+      "name": "放大相容",
+      "entry": "ui/app.js",
+      "steps": [
+        "在正视放大区比较各向异性与双线性",
+        "短轴不足一个纹素时两者逐位相同"
+      ],
+      "success": "放大区退回第 0 级单点，与近距离过滤相容",
+      "failure": "放大时引入额外取样或颜色偏差",
+      "verification": "npm run demo -- anisomag",
+      "module_ids": [
+        "anisotropic",
+        "bilinear",
+        "ellipse",
+        "shade"
+      ]
+    },
+    {
+      "id": "anisorot",
+      "name": "旋转随足迹",
+      "entry": "ui/app.js",
+      "steps": [
+        "把纹理旋转 90° 后检查同一像素",
+        "主轴世界空间方向随之转 90°，颜色改变"
+      ],
+      "success": "模糊方向随足迹方向变化",
+      "failure": "旋转后取样方向不变",
+      "verification": "npm run demo -- anisorot",
+      "module_ids": [
+        "rotate-uv",
+        "plane",
+        "ellipse",
+        "anisotropic"
+      ]
+    },
+    {
+      "id": "anisostable",
+      "name": "退化足迹",
+      "entry": "ui/app.js",
+      "steps": [
+        "构造极长或零长偏导并以两种寻址取样",
+        "输出有限且在合法范围内"
+      ],
+      "success": "无 NaN、无跳色，工作量仍有上限",
+      "failure": "退化足迹产生无效数值",
+      "verification": "npm run demo -- anisostable",
+      "module_ids": [
+        "ellipse",
+        "anisotropic",
+        "bilinear",
+        "address"
+      ]
     }
   ],
   "modules": [
     {
       "id": "address",
       "path": "domain/address.js"
+    },
+    {
+      "id": "anisotropic",
+      "path": "domain/anisotropic.js"
     },
     {
       "id": "bilinear",
@@ -199,6 +276,10 @@
     {
       "id": "camera-ray",
       "path": "domain/camera-ray.js"
+    },
+    {
+      "id": "ellipse",
+      "path": "domain/ellipse.js"
     },
     {
       "id": "footprint",
@@ -239,6 +320,10 @@
     {
       "id": "render",
       "path": "domain/render.js"
+    },
+    {
+      "id": "rotate-uv",
+      "path": "domain/rotate-uv.js"
     },
     {
       "id": "shade",
@@ -314,6 +399,10 @@
       "天空像素",
       "像素足迹",
       "三线性混合",
+      "各向异性掠拍",
+      "放大相容",
+      "旋转随足迹",
+      "退化足迹",
       "过滤对照",
       "渲染图像",
       "坐标和倾角限制"
